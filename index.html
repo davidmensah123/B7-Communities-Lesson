@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communities & Ecosystems - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1500829243541-74b677fecc30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            background: #f8fafc;
+        }
+
+        .draggable {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .illustration-box {
+            background: #f0f9ff;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        /* Simulation Specific Styles */
+        #ecoCanvas {
+            background: #ecfdf5;
+            border-radius: 0.5rem;
+            width: 100%;
+            height: 300px;
+            touch-action: none;
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #4f46e5;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header / Hero -->
+    <header class="hero-section text-white py-20 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl font-bold mb-4">Ecology: Communities</h1>
+            <p class="text-xl text-slate-300 mb-8">Understanding Ecosystems, Interdependence, and Competition</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="bg-blue-600/30 border border-blue-400 px-4 py-2 rounded-full text-sm">Abiotic Factors</span>
+                <span class="bg-green-600/30 border border-green-400 px-4 py-2 rounded-full text-sm">Biotic Factors</span>
+                <span class="bg-purple-600/30 border border-purple-400 px-4 py-2 rounded-full text-sm">Interdependence</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Learning Objectives -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="card p-8 bg-blue-50 border-l-4 border-blue-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-bullseye text-blue-500 mr-3"></i> Learning Objectives
+                </h2>
+                <ul class="space-y-3 list-disc pl-5">
+                    <li>Describe the importance of interdependence and competition in a community.</li>
+                    <li>Describe how changes in abiotic and biotic factors affect a community.</li>
+                </ul>
+            </div>
+            <div class="card p-8 bg-emerald-50 border-l-4 border-emerald-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-key text-emerald-500 mr-3"></i> Keywords
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Ecosystem</span>
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Community</span>
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Population</span>
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Abiotic</span>
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Biotic</span>
+                    <span class="bg-white px-3 py-1 rounded border text-sm">Stable Community</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is an Ecosystem? -->
+        <section id="ecosystems">
+            <h2 class="text-3xl font-bold mb-8 text-center">Ecosystem Definitions</h2>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="illustration-box p-4 flex justify-center items-center">
+                    <!-- Improved Detailed Ecosystem Illustration -->
+                    <svg viewBox="0 0 800 500" class="w-full h-auto rounded-lg shadow-lg">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#7dd3fc" />
+                                <stop offset="100%" style="stop-color:#bae6fd" />
+                            </linearGradient>
+                            <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#38bdf8" />
+                                <stop offset="100%" style="stop-color:#0284c7" />
+                            </linearGradient>
+                            <filter id="shadow">
+                                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.2"/>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Background Sky -->
+                        <rect width="800" height="500" fill="url(#skyGrad)" />
+                        
+                        <!-- Distant Mountains -->
+                        <path d="M 0 400 L 150 150 L 300 400 Z" fill="#94a3b8" />
+                        <path d="M 200 400 L 450 100 L 700 400 Z" fill="#64748b" />
+                        <path d="M 400 160 L 450 100 L 500 160 Z" fill="white" opacity="0.8" /> <!-- Snow Cap -->
+                        
+                        <!-- Ground / Meadow -->
+                        <path d="M 0 380 Q 400 360 800 380 L 800 500 L 0 500 Z" fill="#4ade80" />
+                        <path d="M 0 420 Q 400 400 800 420 L 800 500 L 0 500 Z" fill="#22c55e" />
+
+                        <!-- Pond (Abiotic: Water) -->
+                        <path d="M 450 440 Q 625 410 800 440 L 800 500 L 450 500 Z" fill="url(#waterGrad)" />
+                        <path d="M 450 440 Q 625 410 800 440" fill="none" stroke="#e0f2fe" stroke-width="2" />
+                        
+                        <!-- Tree (Biotic: Producer) -->
+                        <rect x="120" y="280" width="30" height="110" fill="#713f12" />
+                        <path d="M 135 280 Q 80 280 80 220 T 135 160 T 190 220 T 135 280" fill="#166534" filter="url(#shadow)" />
+                        <circle cx="100" cy="200" r="40" fill="#14532d" opacity="0.5" />
+                        <circle cx="170" cy="230" r="35" fill="#14532d" opacity="0.5" />
+
+                        <!-- Animals (Biotic: Consumers) -->
+                        <!-- Bird (Hawk) -->
+                        <path d="M 250 80 Q 270 70 290 80 L 270 90 Z" fill="#451a03" />
+                        <path d="M 230 75 Q 250 65 270 75" fill="none" stroke="#451a03" stroke-width="2" />
+                        <path d="M 270 75 Q 290 65 310 75" fill="none" stroke="#451a03" stroke-width="2" />
+                        
+                        <!-- Land Animal (Fox) -->
+                        <g transform="translate(300, 370)">
+                            <ellipse cx="0" cy="0" rx="15" ry="8" fill="#ea580c" />
+                            <circle cx="12" cy="-8" r="6" fill="#ea580c" />
+                            <path d="M 12 -8 L 18 -14 L 14 -10 Z" fill="#ea580c" />
+                            <path d="M -15 0 L -25 -10 L -15 -5 Z" fill="#ea580c" /> <!-- Tail -->
+                        </g>
+
+                        <!-- Fish (Biotic) -->
+                        <ellipse cx="600" cy="470" rx="12" ry="6" fill="#fbbf24" />
+                        <path d="M 588 470 L 580 465 L 580 475 Z" fill="#f59e0b" />
+                        
+                        <!-- Abiotic Labels/Icons -->
+                        <!-- Sun -->
+                        <circle cx="700" cy="80" r="40" fill="#fbbf24" filter="url(#shadow)" />
+                        <text x="680" y="140" font-size="14" font-weight="bold" fill="#b45309">Light (Abiotic)</text>
+                        
+                        <!-- Cloud -->
+                        <path d="M 50 100 Q 30 100 30 120 Q 30 140 50 140 Q 60 140 70 130 Q 80 140 100 140 Q 120 140 120 120 Q 120 100 100 100 Z" fill="white" />
+                        <text x="35" y="160" font-size="14" font-weight="bold" fill="#64748b">Moisture (Abiotic)</text>
+
+                        <!-- Soil cross section -->
+                        <rect x="0" y="480" width="450" height="20" fill="#451a03" />
+                        <text x="10" y="495" font-size="12" fill="white">Minerals & Soil pH (Abiotic)</text>
+
+                        <!-- Ecosystem Label -->
+                        <rect x="10" y="10" width="320" height="40" rx="20" fill="rgba(255,255,255,0.8)" />
+                        <text x="30" y="35" font-size="18" font-weight="bold" fill="#0f172a">Ecosystem = Community + Environment</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-blue-500 shadow-sm">
+                        <p class="font-semibold text-blue-700">Ecosystem</p>
+                        <p>The interaction of a community of organisms with the non-living (abiotic) part of their environment.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-green-500 shadow-sm">
+                        <p class="font-semibold text-green-700">Community</p>
+                        <p>Different populations of species living in the same area.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-amber-500 shadow-sm">
+                        <p class="font-semibold text-amber-700">Population</p>
+                        <p>Organisms of the same species living together.</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500 shadow-sm">
+                        <p class="font-semibold text-indigo-700">Interdependence</p>
+                        <p>In a community, organisms depend on each other for resources such as food, shelter, pollination, and seed dispersal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Interdependence Section -->
+        <section class="card p-10 bg-white border border-slate-200">
+            <h2 class="text-3xl font-bold mb-8 text-center">Examples of Interdependence</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-slate-50 rounded-xl">
+                    <div class="text-4xl mb-4">🍎</div>
+                    <h3 class="font-bold mb-2">Food</h3>
+                    <p class="text-sm text-slate-600">Animals depend on plants or other animals for nutrition.</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-xl">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="font-bold mb-2">Shelter</h3>
+                    <p class="text-sm text-slate-600">Species use plants or the environment for protection and nesting.</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-xl">
+                    <div class="text-4xl mb-4">🐝</div>
+                    <h3 class="font-bold mb-2">Pollination</h3>
+                    <p class="text-sm text-slate-600">Plants rely on insects like bees to transfer pollen for reproduction.</p>
+                </div>
+                <div class="text-center p-6 bg-slate-50 rounded-xl">
+                    <div class="text-4xl mb-4">🌱</div>
+                    <h3 class="font-bold mb-2">Seed Dispersal</h3>
+                    <p class="text-sm text-slate-600">Plants rely on animals to carry seeds to new locations.</p>
+                </div>
+            </div>
+            <div class="mt-8 p-4 bg-emerald-50 rounded-lg text-center italic border border-emerald-100">
+                "A <strong>stable community</strong> is achieved when there is a balance between species and environmental factors such that population sizes remain fairly constant."
+            </div>
+        </section>
+
+        <!-- Competition -->
+        <section class="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-3xl font-bold mb-8 text-center">Competition for Resources</h2>
+            <p class="text-center text-slate-600 mb-10 max-w-2xl mx-auto">Competition takes place in an ecosystem where organisms struggle over the same limited resources.</p>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-600 flex items-center gap-2">
+                        <i class="fas fa-paw"></i> What Animals Compete For
+                    </h3>
+                    <div class="bg-slate-50 p-6 rounded-xl space-y-4">
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-blue-400 rounded-full"></span> <strong>Food & Water:</strong> Essential for survival and energy.</li>
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-blue-400 rounded-full"></span> <strong>Territory:</strong> Space for living, hunting, and safety.</li>
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-blue-400 rounded-full"></span> <strong>Mating Partners:</strong> Necessary for passing on genes to the next generation.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-green-600 flex items-center gap-2">
+                        <i class="fas fa-seedling"></i> What Plants Compete For
+                    </h3>
+                    <div class="bg-slate-50 p-6 rounded-xl space-y-4">
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-green-400 rounded-full"></span> <strong>Light:</strong> Essential for photosynthesis.</li>
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-green-400 rounded-full"></span> <strong>Space:</strong> To grow roots and spread leaves.</li>
+                            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-green-400 rounded-full"></span> <strong>Water & Mineral Ions:</strong> Absorbed from the soil for health.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div class="p-6 border-2 border-indigo-100 rounded-xl bg-indigo-50/50">
+                    <h4 class="font-bold text-indigo-900 mb-2">Interspecific Competition</h4>
+                    <p class="text-slate-700">Competition taking place between <strong>different species</strong> of organisms for the same resources.</p>
+                </div>
+                <div class="p-6 border-2 border-purple-100 rounded-xl bg-purple-50/50">
+                    <h4 class="font-bold text-purple-900 mb-2">Intraspecific Competition</h4>
+                    <p class="text-slate-700">Competition taking place within organisms of the <strong>same species</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Factors Classification -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center">Biotic vs Abiotic Factors</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6 border-t-8 border-green-500">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center justify-between">
+                        Biotic (Living) 
+                        <i class="fas fa-leaf text-green-500"></i>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-4 italic">Living factors that can affect a community:</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> <strong>Availability of food:</strong> Directly impacts population growth.</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> <strong>New Predators:</strong> Can drastically reduce prey populations.</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> <strong>New Pathogens:</strong> Diseases can wipe out vulnerable species.</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> <strong>Competition:</strong> One species outcompeting another for resources.</li>
+                    </ul>
+                </div>
+                <div class="card p-6 border-t-8 border-slate-400">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center justify-between">
+                        Abiotic (Non-Living)
+                        <i class="fas fa-mountain text-slate-400"></i>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-4 italic">Physical or chemical factors that affect a community:</p>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                        <span class="bg-slate-100 p-2 rounded">Light Intensity</span>
+                        <span class="bg-slate-100 p-2 rounded">Moisture Levels</span>
+                        <span class="bg-slate-100 p-2 rounded">Temperature</span>
+                        <span class="bg-slate-100 p-2 rounded">Soil pH & Minerals</span>
+                        <span class="bg-slate-100 p-2 rounded">Oxygen Levels (aquatic)</span>
+                        <span class="bg-slate-100 p-2 rounded">CO<sub>2</sub> Levels (plants)</span>
+                        <span class="bg-slate-100 p-2 rounded">Wind Intensity/Direction</span>
+                        <span class="bg-slate-100 p-2 rounded">Water (Moisture)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem Simulation Section -->
+        <section id="simulation-section" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-3xl font-bold mb-4 text-center">Interactive Ecosystem Simulation</h2>
+            <p class="text-center text-slate-600 mb-8 max-w-2xl mx-auto">Adjust the <strong>Abiotic factors</strong> (Light and Moisture) to see how they affect the <strong>Biotic community</strong> (Grass and Rabbits).</p>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Controls Column -->
+                <div class="space-y-6">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-700 mb-2 flex items-center gap-2">
+                            <i class="fas fa-sun text-yellow-500"></i> Sunlight Intensity
+                        </label>
+                        <input type="range" id="sunSlider" min="0" max="100" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>Low</span><span>High</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-700 mb-2 flex items-center gap-2">
+                            <i class="fas fa-droplet text-blue-500"></i> Moisture Level
+                        </label>
+                        <input type="range" id="rainSlider" min="0" max="100" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>Dry</span><span>Wet</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h4 class="font-bold text-indigo-900 mb-2">Live Population Stats</h4>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-sm font-medium">Grass (Producers):</span>
+                            <span id="grassStat" class="font-bold text-green-600">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-sm font-medium">Rabbits (Consumers):</span>
+                            <span id="rabbitStat" class="font-bold text-amber-600">0</span>
+                        </div>
+                        <button onclick="resetSim()" class="w-full mt-4 bg-indigo-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-indigo-700 transition-colors">
+                            Reset Simulation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Visuals Column -->
+                <div class="lg:col-span-2 flex flex-col gap-4">
+                    <canvas id="ecoCanvas"></canvas>
+                    <div class="p-4 bg-amber-50 rounded-lg text-sm border border-amber-200 text-amber-900 italic">
+                        <strong>Observation:</strong> If sunlight and moisture are too low, grass dies, which causes rabbits to starve (Interdependence). If abiotic factors are high, watch for the "Stable Community" balance.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 1: Matching (Interactive) -->
+        <section class="card p-8 bg-indigo-900 text-white">
+            <h2 class="text-2xl font-bold mb-6">Interactive Task: Terminology Match</h2>
+            <p class="mb-6 opacity-80">Drag the definitions to the correct terms below.</p>
+            
+            <div id="draggables" class="flex flex-wrap gap-3 mb-8">
+                <!-- Draggable items will be injected by JS -->
+            </div>
+
+            <div id="dropzones" class="grid md:grid-cols-2 gap-6">
+                <!-- Drop zones will be injected by JS -->
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="checkMatching()" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3 px-8 rounded-full transition-colors shadow-lg">
+                    Check My Answers
+                </button>
+                <div id="matching-feedback" class="mt-4 font-bold h-6"></div>
+            </div>
+        </section>
+
+        <!-- Case Study: Rainforest -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8">Case Study: The Rainforest Layers</h2>
+            <div class="card overflow-hidden">
+                <div class="grid lg:grid-cols-2">
+                    <div class="bg-emerald-900 p-8 flex justify-center items-center">
+                        <svg viewBox="0 0 400 500" class="w-full max-w-sm rounded-lg overflow-hidden shadow-2xl">
+                            <defs>
+                                <linearGradient id="skyGradRain" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#7dd3fc;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ecfdf5;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="lightRay" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:rgba(251, 191, 36, 0.4)" />
+                                    <stop offset="100%" style="stop-color:rgba(251, 191, 36, 0)" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Sky Background -->
+                            <rect width="400" height="500" fill="url(#skyGradRain)" />
+                            
+                            <!-- Light Rays -->
+                            <path d="M 50 -10 L 250 500 L 300 500 L 150 -10 Z" fill="url(#lightRay)" />
+                            <path d="M 150 -10 L 350 500 L 400 500 L 250 -10 Z" fill="url(#lightRay)" />
+
+                            <!-- Emergent Layer (Highest) -->
+                            <rect x="195" y="50" width="10" height="430" fill="#451a03" />
+                            <path d="M 130 80 Q 200 10 270 80 Z" fill="#065f46" />
+                            <path d="M 140 100 Q 200 40 260 100 Z" fill="#064e3b" />
+                            <text x="210" y="40" font-size="12" font-weight="bold" fill="#064e3b">Emergent Layer</text>
+
+                            <!-- Canopy Layer -->
+                            <rect x="70" y="150" width="12" height="330" fill="#451a03" />
+                            <ellipse cx="80" cy="160" rx="70" ry="40" fill="#065f46" />
+                            <rect x="320" y="180" width="12" height="300" fill="#451a03" />
+                            <ellipse cx="330" cy="190" rx="80" ry="45" fill="#064e3b" />
+                            <text x="10" y="140" font-size="12" font-weight="bold" fill="#064e3b">Canopy Layer</text>
+
+                            <!-- Understory Layer (Larger Leaves) -->
+                            <rect x="140" y="280" width="8" height="200" fill="#451a03" />
+                            <!-- Detailed Large Leaves for Understory -->
+                            <path d="M 144 320 Q 100 290 100 340 T 144 360" fill="#14532d" stroke="#064e3b" />
+                            <path d="M 144 320 Q 188 290 188 340 T 144 360" fill="#14532d" stroke="#064e3b" />
+                            <text x="10" y="300" font-size="12" font-weight="bold" fill="#14532d">Understory (Large Leaves)</text>
+
+                            <!-- Forest Floor -->
+                            <rect y="480" width="400" height="20" fill="#3f2a1d" />
+                            <path d="M 0 480 Q 50 440 100 480" fill="#022c22" />
+                            <path d="M 300 480 Q 350 450 400 480" fill="#022c22" />
+                            <text x="280" y="470" font-size="12" font-weight="bold" fill="#3f2a1d">Forest Floor (Dark)</text>
+                            
+                            <!-- Ground/Soil -->
+                            <rect y="495" width="400" height="5" fill="#2d1a0e" />
+                        </svg>
+                    </div>
+                    <div class="p-8 space-y-6">
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">Analysis Task</h4>
+                            <p class="text-slate-600 mb-4">Explain why plants in the understory tend to have larger leaves compared to those in the canopy.</p>
+                            <button onclick="toggleAnswer('rainforest-answer')" class="text-indigo-600 font-bold hover:underline flex items-center gap-2">
+                                <i class="fas fa-eye"></i> Show/Hide Model Answer
+                            </button>
+                            <div id="rainforest-answer" class="hidden mt-4 p-4 bg-emerald-100 border-l-4 border-emerald-500 rounded">
+                                Trees in the canopy block sunlight from reaching the understory. Plants here have adapted by having <strong>larger leaves</strong> to maximize the absorption of the limited sunlight that filters through to the forest floor.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-amber-50 rounded-lg">
+                                <h5 class="font-bold">Plant Needs</h5>
+                                <ul class="text-sm list-disc pl-4 mt-2">
+                                    <li>Sunlight</li>
+                                    <li>Space</li>
+                                    <li>Water</li>
+                                    <li>Mineral Ions</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h5 class="font-bold">Abiotic Risks</h5>
+                                <ul class="text-sm list-disc pl-4 mt-2">
+                                    <li>Temp Change</li>
+                                    <li>Soil pH</li>
+                                    <li>Water Scarcity</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Check Section -->
+        <section id="written-progress-check" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3">
+                <i class="fas fa-user-edit text-indigo-600"></i> Progress Check
+            </h2>
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <div class="progress-question" data-qid="1">
+                    <p class="font-bold text-slate-700 mb-2">1. What is an ecosystem?</p>
+                    <textarea class="w-full p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" rows="2" placeholder="Enter your answer..."></textarea>
+                    <div class="feedback-box mt-2 hidden p-3 rounded-lg text-sm"></div>
+                </div>
+
+                <div class="progress-question" data-qid="2">
+                    <p class="font-bold text-slate-700 mb-2">2. What is the difference between a community and a population?</p>
+                    <textarea class="w-full p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" rows="2" placeholder="Enter your answer..."></textarea>
+                    <div class="feedback-box mt-2 hidden p-3 rounded-lg text-sm"></div>
+                </div>
+
+                <div class="progress-question" data-qid="3">
+                    <p class="font-bold text-slate-700 mb-2">3. Describe the difference between biotic and abiotic factors and state two examples each.</p>
+                    <textarea class="w-full p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" rows="3" placeholder="Enter your answer..."></textarea>
+                    <div class="feedback-box mt-2 hidden p-3 rounded-lg text-sm"></div>
+                </div>
+
+                <div class="progress-question" data-qid="4">
+                    <p class="font-bold text-slate-700 mb-2">4. What is a stable community?</p>
+                    <textarea class="w-full p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" rows="2" placeholder="Enter your answer..."></textarea>
+                    <div class="feedback-box mt-2 hidden p-3 rounded-lg text-sm"></div>
+                </div>
+
+                <div class="progress-question" data-qid="5">
+                    <p class="font-bold text-slate-700 mb-2">5. State three resources that animals compete for.</p>
+                    <textarea class="w-full p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all" rows="2" placeholder="Enter your answer..."></textarea>
+                    <div class="feedback-box mt-2 hidden p-3 rounded-lg text-sm"></div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button onclick="checkWrittenAnswers()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-10 rounded-full transition-all shadow-lg">
+                        Submit and Mark Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+        <p>© 2025 Ecology Learning Hub</p>
+        <p class="text-sm mt-2">Designed for Interactive Learning Environments</p>
+    </footer>
+
+    <script>
+        // --- DATA ---
+        const matchingData = [
+            { term: "Habitat", def: "A place where an organism lives" },
+            { term: "Abiotic", def: "The non-living part of an ecosystem" },
+            { term: "Competition", def: "The struggle over limited resources" },
+            { term: "Ecosystem", def: "Living organisms + Environmental interaction" },
+            { term: "Population", def: "A group of the same species" },
+            { term: "Biotic", def: "The living part of an ecosystem" },
+            { term: "Stable Community", def: "Balance where population sizes are constant" },
+            { term: "Community", def: "Different populations in one area" }
+        ];
+
+        // Written Check Data
+        const writtenCheckData = {
+            1: {
+                keywords: ["interaction", "community", "organisms", "non-living", "environment"],
+                model: "An ecosystem is the interaction of a community of organisms with the non-living (abiotic) part of their environment."
+            },
+            2: {
+                keywords: ["population", "same species", "community", "different populations", "different species"],
+                model: "A population is organisms of the same species. A community is different populations of species living in the same area."
+            },
+            3: {
+                keywords: ["biotic", "living", "abiotic", "non-living", "food", "predator", "temperature", "ph", "light", "moisture", "oxygen"],
+                model: "Biotic factors are the living parts of an ecosystem (e.g., food, predators, pathogens, competition). Abiotic factors are non-living parts (e.g., temperature, light intensity, soil pH, moisture levels)."
+            },
+            4: {
+                keywords: ["balance", "different species", "environment", "population sizes", "constant"],
+                model: "A stable community is achieved when there is a balance between the different species and the environment such that population sizes remain fairly constant."
+            },
+            5: {
+                keywords: ["food", "water", "territory", "mating", "partner", "shelter"],
+                model: "Animals compete for food, water, territory, and mating partners."
+            }
+        };
+
+        // --- WRITTEN ANSWER LOGIC ---
+        function checkWrittenAnswers() {
+            const questions = document.querySelectorAll('.progress-question');
+            questions.forEach(qBlock => {
+                const qid = qBlock.dataset.qid;
+                const userText = qBlock.querySelector('textarea').value.toLowerCase();
+                const feedbackBox = qBlock.querySelector('.feedback-box');
+                const data = writtenCheckData[qid];
+                
+                let matches = 0;
+                data.keywords.forEach(kw => {
+                    if (userText.includes(kw)) matches++;
+                });
+
+                feedbackBox.classList.remove('hidden');
+                
+                if (userText.trim().length === 0) {
+                    feedbackBox.className = "feedback-box mt-2 p-3 rounded-lg text-sm bg-slate-100 text-slate-600";
+                    feedbackBox.innerHTML = `<strong>Please provide an answer.</strong><br>Model Answer: ${data.model}`;
+                } else if (matches >= 3) {
+                    feedbackBox.className = "feedback-box mt-2 p-3 rounded-lg text-sm bg-green-100 text-green-700";
+                    feedbackBox.innerHTML = `<strong>Great answer!</strong> You've included key scientific terms.<br>Model Answer: ${data.model}`;
+                } else if (matches >= 1) {
+                    feedbackBox.className = "feedback-box mt-2 p-3 rounded-lg text-sm bg-amber-100 text-amber-700";
+                    feedbackBox.innerHTML = `<strong>On the right track.</strong> Try to use more specific keywords.<br>Model Answer: ${data.model}`;
+                } else {
+                    feedbackBox.className = "feedback-box mt-2 p-3 rounded-lg text-sm bg-red-100 text-red-700";
+                    feedbackBox.innerHTML = `<strong>Keep studying.</strong> See the model answer to improve your response.<br>Model Answer: ${data.model}`;
+                }
+            });
+        }
+
+        // --- ECOSYSTEM SIMULATION LOGIC ---
+        const canvas = document.getElementById('ecoCanvas');
+        const ctx = canvas.getContext('2d');
+        const sunSlider = document.getElementById('sunSlider');
+        const rainSlider = document.getElementById('rainSlider');
+        const grassStat = document.getElementById('grassStat');
+        const rabbitStat = document.getElementById('rabbitStat');
+
+        let grasses = [];
+        let rabbits = [];
+        let simActive = true;
+
+        function initSim() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            grasses = [];
+            rabbits = [];
+            for(let i=0; i<30; i++) spawnGrass();
+            for(let i=0; i<10; i++) spawnRabbit();
+        }
+
+        function spawnGrass() {
+            grasses.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: 2 + Math.random() * 5,
+                age: 0
+            });
+        }
+
+        function spawnRabbit() {
+            rabbits.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 2,
+                vy: (Math.random() - 0.5) * 2,
+                energy: 100
+            });
+        }
+
+        function updateSim() {
+            if(!simActive) return;
+            const sunlight = parseInt(sunSlider.value) / 100;
+            const moisture = parseInt(rainSlider.value) / 100;
+            const growthRate = sunlight * moisture * 0.15;
+
+            if(Math.random() < growthRate && grasses.length < 200) spawnGrass();
+
+            rabbits.forEach((r, idx) => {
+                r.x += r.vx;
+                r.y += r.vy;
+                if(r.x < 0 || r.x > canvas.width) r.vx *= -1;
+                if(r.y < 0 || r.y > canvas.height) r.vy *= -1;
+                r.energy -= 0.5;
+                grasses.forEach((g, gIdx) => {
+                    const dist = Math.hypot(r.x - g.x, r.y - g.y);
+                    if(dist < 15) { r.energy += 20; grasses.splice(gIdx, 1); }
+                });
+                if(r.energy > 150) { r.energy -= 60; spawnRabbit(); }
+                if(r.energy <= 0) rabbits.splice(idx, 1);
+            });
+
+            if(grasses.length === 0 && Math.random() < 0.01) spawnGrass();
+            renderSim(sunlight, moisture);
+            grassStat.textContent = grasses.length;
+            rabbitStat.textContent = rabbits.length;
+            requestAnimationFrame(updateSim);
+        }
+
+        function renderSim(sunlight, moisture) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = `rgb(${230 - (moisture*50)}, ${250}, ${240 - (moisture*30)})`;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(canvas.width, 0, 50 + (sunlight * 50), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(251, 191, 36, ${sunlight * 0.3})`;
+            ctx.fill();
+            ctx.fillStyle = '#10b981';
+            grasses.forEach(g => {
+                ctx.beginPath();
+                ctx.moveTo(g.x, g.y);
+                ctx.lineTo(g.x - 2, g.y - g.size);
+                ctx.lineTo(g.x + 2, g.y - g.size);
+                ctx.fill();
+            });
+            rabbits.forEach(r => {
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.ellipse(r.x, r.y, 8, 5, Math.atan2(r.vy, r.vx), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#d97706';
+                ctx.fillRect(r.x - 2, r.y - 8, 4, 6);
+            });
+        }
+
+        window.resetSim = () => initSim();
+
+        // --- MATCHING LOGIC ---
+        function initMatching() {
+            const dragContainer = document.getElementById('draggables');
+            const dropContainer = document.getElementById('dropzones');
+            const shuffledDefs = [...matchingData].sort(() => Math.random() - 0.5);
+            
+            shuffledDefs.forEach((item, index) => {
+                const drag = document.createElement('div');
+                drag.className = 'draggable bg-indigo-700 p-3 rounded cursor-move text-sm border border-indigo-500 shadow hover:bg-indigo-600 transition-colors';
+                drag.textContent = item.def;
+                drag.draggable = true;
+                drag.id = `def-${index}`;
+                drag.dataset.val = item.def;
+                drag.addEventListener('dragstart', e => { e.dataTransfer.setData('text', e.target.id); });
+                dragContainer.appendChild(drag);
+            });
+
+            matchingData.forEach((item, index) => {
+                const zone = document.createElement('div');
+                zone.className = 'flex flex-col gap-2';
+                zone.innerHTML = `
+                    <label class="text-sm font-bold text-indigo-300 uppercase tracking-wide">${item.term}</label>
+                    <div class="drop-zone flex items-center justify-center text-slate-400 italic text-xs" data-term="${item.term}">Drop definition here</div>
+                `;
+                const box = zone.querySelector('.drop-zone');
+                box.addEventListener('dragover', e => e.preventDefault());
+                box.addEventListener('drop', e => {
+                    e.preventDefault();
+                    const dragId = e.dataTransfer.getData('text');
+                    const dragEl = document.getElementById(dragId);
+                    box.innerHTML = '';
+                    box.classList.remove('text-slate-400', 'italic', 'text-xs');
+                    box.appendChild(dragEl);
+                });
+                dropContainer.appendChild(zone);
+            });
+        }
+
+        function checkMatching() {
+            const zones = document.querySelectorAll('.drop-zone');
+            const feedback = document.getElementById('matching-feedback');
+            let correctCount = 0;
+            zones.forEach(zone => {
+                const term = zone.dataset.term;
+                const dropped = zone.querySelector('.draggable');
+                const actualItem = matchingData.find(m => m.term === term);
+                if (dropped && dropped.dataset.val === actualItem.def) {
+                    zone.style.borderColor = "#22c55e";
+                    correctCount++;
+                } else {
+                    zone.style.borderColor = "#ef4444";
+                }
+            });
+            feedback.textContent = correctCount === matchingData.length ? "🎉 Perfect Match!" : `Keep trying! ${correctCount}/${matchingData.length} correct.`;
+            feedback.className = correctCount === matchingData.length ? "mt-4 font-bold h-6 text-green-400" : "mt-4 font-bold h-6 text-amber-400";
+        }
+
+        window.toggleAnswer = (id) => document.getElementById(id).classList.toggle('hidden');
+
+        window.onload = () => {
+            initSim();
+            updateSim();
+            initMatching();
+        };
+
+        window.onresize = () => {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        };
+    </script>
+</body>
+</html>
